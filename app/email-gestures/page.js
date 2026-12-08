@@ -63,17 +63,33 @@ export default function EmailGesturesPage() {
   const [isFocused, setIsFocused] = useState(false);
   const [showNotification, setShowNotification] = useState(true);
   const [isNotificationFading, setIsNotificationFading] = useState(false);
-  const [showPermissionPrompt, setShowPermissionPrompt] = useState(false);
   const [showSendAlert, setShowSendAlert] = useState(false);
 
   const lastGestureTimeRef = useRef(0);
   const betaHistoryRef = useRef([]);
   const stageRef = useRef(stage);
+  const showSendAlertRef = useRef(showSendAlert);
+  const alertOpenedAtRef = useRef(0);
+  const baselineGammaRef = useRef(null);
+  const gravityRef = useRef({ x: 0, y: 0, z: 0, initialized: false });
+  const shakePeaksRef = useRef([]);
+  const lastShakeSpikeAtRef = useRef(0);
   const permissionRequestedRef = useRef(false);
+  const cleanupListenersRef = useRef(null);
 
   useEffect(() => {
     stageRef.current = stage;
   }, [stage]);
+
+  useEffect(() => {
+    showSendAlertRef.current = showSendAlert;
+    if (showSendAlert) {
+      alertOpenedAtRef.current = Date.now();
+      baselineGammaRef.current = null;
+      shakePeaksRef.current = [];
+      lastShakeSpikeAtRef.current = 0;
+    }
+  }, [showSendAlert]);
 
   // Handle 3s fade out for email sent notification in stage 3
   useEffect(() => {
@@ -98,6 +114,7 @@ export default function EmailGesturesPage() {
 
   // Trigger stage change with haptic feedback
   const triggerSnapUp = useCallback(() => {
+    if (showSendAlertRef.current) return;
     const now = Date.now();
     if (now - lastGestureTimeRef.current < 650) return;
     lastGestureTimeRef.current = now;
@@ -110,6 +127,7 @@ export default function EmailGesturesPage() {
   }, []);
 
   const triggerSnapDown = useCallback(() => {
+    if (showSendAlertRef.current) return;
     const now = Date.now();
     if (now - lastGestureTimeRef.current < 650) return;
     lastGestureTimeRef.current = now;
@@ -121,14 +139,80 @@ export default function EmailGesturesPage() {
     }
   }, []);
 
+  const confirmSendEmail = useCallback(() => {
+    const now = Date.now();
+    lastGestureTimeRef.current = now;
+    if (navigator.vibrate) navigator.vibrate([50, 30, 80]);
+    setShowSendAlert(false);
+    setStage(3);
+  }, []);
+
+  const cancelSendEmail = useCallback(() => {
+    const now = Date.now();
+    lastGestureTimeRef.current = now;
+    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+    setShowSendAlert(false);
+  }, []);
+
   const startMotionListeners = useCallback(() => {
-    // 1. DeviceMotionEvent: detects rapid rotation rate or acceleration jerk
+    // 1. DeviceMotionEvent: detects snap pitch/acceleration and shake-to-cancel
     const handleDeviceMotion = (e) => {
       const now = Date.now();
+
+      // Compute pure linear acceleration (user acceleration without gravity)
+      let linX = e.acceleration?.x;
+      let linY = e.acceleration?.y;
+      let linZ = e.acceleration?.z;
+
+      if (linX === null || linX === undefined) {
+        const gx = e.accelerationIncludingGravity?.x ?? 0;
+        const gy = e.accelerationIncludingGravity?.y ?? 0;
+        const gz = e.accelerationIncludingGravity?.z ?? 0;
+        const g = gravityRef.current;
+        if (!g.initialized) {
+          g.x = gx;
+          g.y = gy;
+          g.z = gz;
+          g.initialized = true;
+        } else {
+          g.x = 0.8 * g.x + 0.2 * gx;
+          g.y = 0.8 * g.y + 0.2 * gy;
+          g.z = 0.8 * g.z + 0.2 * gz;
+        }
+        linX = gx - g.x;
+        linY = gy - g.y;
+        linZ = gz - g.z;
+      }
+
+      // While Send confirmation popup is open: detect shake to cancel (No)
+      if (showSendAlertRef.current) {
+        // Grace period so snap-down recoil doesn't cancel the alert
+        if (now - alertOpenedAtRef.current < 450) return;
+
+        const mag = Math.hypot(linX ?? 0, linY ?? 0, linZ ?? 0);
+        if (mag > 10.5) {
+          lastShakeSpikeAtRef.current = now;
+          const peaks = shakePeaksRef.current;
+          const lastPeak = peaks[peaks.length - 1] ?? 0;
+          if (now - lastPeak >= 70) {
+            peaks.push(now);
+            // Keep peaks within 500ms window
+            while (peaks.length > 0 && now - peaks[0] > 500) {
+              peaks.shift();
+            }
+            if (peaks.length >= 2) {
+              shakePeaksRef.current = [];
+              cancelSendEmail();
+              return;
+            }
+          }
+        }
+        return;
+      }
+
       if (now - lastGestureTimeRef.current < 600) return;
 
       const rotBeta = e.rotationRate?.beta;
-      const rotGamma = e.rotationRate?.gamma;
       const accY = e.acceleration?.y ?? e.accelerationIncludingGravity?.y;
       const accZ = e.acceleration?.z ?? e.accelerationIncludingGravity?.z;
 
@@ -154,12 +238,34 @@ export default function EmailGesturesPage() {
       }
     };
 
-    // 2. DeviceOrientationEvent: detects rapid angle delta changes
+    // 2. DeviceOrientationEvent: detects pitch snap and tilt-right-to-send
     const handleDeviceOrientation = (e) => {
-      const beta = e.beta; // Front-to-back tilt in degrees [-180, 180]
+      const beta = e.beta;   // Front-to-back tilt in degrees [-180, 180]
+      const gamma = e.gamma; // Left-to-right tilt in degrees [-90, 90] (positive = tilt right)
+      const now = Date.now();
+
+      // While Send confirmation popup is open: detect tilt right to confirm (Yes)
+      if (showSendAlertRef.current) {
+        if (gamma === null || gamma === undefined) return;
+
+        // Capture settled resting baseline during first 350ms after popup opens
+        if (now - alertOpenedAtRef.current <= 350 || baselineGammaRef.current === null) {
+          baselineGammaRef.current = gamma;
+          return;
+        }
+
+        // Ignore tilt check briefly if device is actively being shaken
+        if (now - lastShakeSpikeAtRef.current < 250) return;
+
+        const deltaGamma = gamma - baselineGammaRef.current;
+        if ((deltaGamma > 22 && gamma > 8) || gamma > 30) {
+          confirmSendEmail();
+        }
+        return;
+      }
+
       if (beta === null || beta === undefined) return;
 
-      const now = Date.now();
       const history = betaHistoryRef.current;
       history.push({ beta, time: now });
 
@@ -193,41 +299,67 @@ export default function EmailGesturesPage() {
       window.removeEventListener('devicemotion', handleDeviceMotion);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
     };
-  }, [triggerSnapUp, triggerSnapDown]);
+  }, [triggerSnapUp, triggerSnapDown, confirmSendEmail, cancelSendEmail]);
 
-  // Request motion permission and dismiss prompt
-  const handleEnableMotion = useCallback(async () => {
-    try {
-      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-        const response = await DeviceMotionEvent.requestPermission();
-        if (response === 'granted') {
-          permissionRequestedRef.current = true;
-          startMotionListeners();
-        }
-      } else {
-        permissionRequestedRef.current = true;
-        startMotionListeners();
-      }
-    } catch {
-      permissionRequestedRef.current = true;
-      startMotionListeners();
-    }
-    setShowPermissionPrompt(false);
-  }, [startMotionListeners]);
-
-  // Prompt user to enable motion sensors when loaded from a device
+  // Trigger native iOS motion permission on mount (if already granted) or on first screen tap
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isMobileDevice = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || 
-        ('ontouchstart' in window) || 
-        (navigator.maxTouchPoints > 0);
+    if (typeof window === 'undefined') return;
 
-      if (isMobileDevice) {
-        setShowPermissionPrompt(true);
-      } else {
-        startMotionListeners();
-      }
+    const attachListeners = () => {
+      if (cleanupListenersRef.current) return;
+      cleanupListenersRef.current = startMotionListeners();
+    };
+
+    const requiresMotionPermission =
+      typeof DeviceMotionEvent !== 'undefined' &&
+      typeof DeviceMotionEvent.requestPermission === 'function';
+    const requiresOrientationPermission =
+      typeof DeviceOrientationEvent !== 'undefined' &&
+      typeof DeviceOrientationEvent.requestPermission === 'function';
+
+    if (!requiresMotionPermission && !requiresOrientationPermission) {
+      attachListeners();
+      return () => {
+        cleanupListenersRef.current?.();
+        cleanupListenersRef.current = null;
+      };
     }
+
+    const requestNativePermission = () => {
+      if (permissionRequestedRef.current) return;
+      try {
+        const motionPromise = requiresMotionPermission
+          ? DeviceMotionEvent.requestPermission()
+          : Promise.resolve('granted');
+        const orientationPromise = requiresOrientationPermission
+          ? DeviceOrientationEvent.requestPermission()
+          : Promise.resolve('granted');
+
+        Promise.all([motionPromise, orientationPromise])
+          .then(([motionRes, orientationRes]) => {
+            permissionRequestedRef.current = true;
+            window.removeEventListener('click', requestNativePermission, true);
+            if (motionRes === 'granted' || orientationRes === 'granted') {
+              attachListeners();
+            }
+          })
+          .catch(() => {
+            // Rejected because no user gesture yet; keep click listener active for first tap
+          });
+      } catch {
+        // Ignore synchronous errors before user gesture
+      }
+    };
+
+    // Attempt immediately on load (succeeds if already granted in session), otherwise first tap triggers native prompt
+    requestNativePermission();
+    window.addEventListener('click', requestNativePermission, true);
+
+    return () => {
+      window.removeEventListener('click', requestNativePermission, true);
+      cleanupListenersRef.current?.();
+      cleanupListenersRef.current = null;
+    };
   }, [startMotionListeners]);
 
   return (
@@ -237,43 +369,9 @@ export default function EmailGesturesPage() {
       {/* Mobile Frame Container */}
       <div className="w-full max-w-[390px] min-h-[780px] bg-white rounded-[24px] shadow-2xl overflow-hidden flex flex-col relative border border-[#e0e3e5]">
 
-        {/* Device Motion Permission Prompt */}
-        {showPermissionPrompt && (
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-6">
-            <div className="bg-white rounded-[20px] p-[24px] w-full max-w-[320px] text-black shadow-2xl flex flex-col items-center text-center gap-[16px] border border-[#e0e3e5]">
-              <div className="w-[44px] h-[44px] rounded-full bg-[#c0dec2] flex items-center justify-center text-[20px]">
-                📱
-              </div>
-              <div className="flex flex-col gap-[6px]">
-                <h3 className="text-[19px] font-medium leading-[24px]">Enable Motion Sensors</h3>
-                <p className="text-[14px] text-neutral-600 leading-[20px]">
-                  Enable motion sensors to use snap gestures for replying and sending emails.
-                </p>
-              </div>
-              <div className="flex flex-col gap-[8px] w-full pt-1">
-                <button
-                  onClick={handleEnableMotion}
-                  className="w-full bg-black hover:bg-neutral-800 text-white py-[12px] px-[16px] rounded-[12px] text-[15px] font-medium transition cursor-pointer"
-                >
-                  Enable Motion
-                </button>
-                <button
-                  onClick={() => {
-                    setShowPermissionPrompt(false);
-                    startMotionListeners();
-                  }}
-                  className="text-[13px] text-neutral-400 hover:text-black py-1 transition cursor-pointer"
-                >
-                  Continue without motion
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Send Email Confirmation Alert (Yes/No CTAs) */}
+        {/* Send Email Confirmation Alert (Fixed center, gesture-controlled: Tilt Right = Yes, Shake = No) */}
         {showSendAlert && (
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-6">
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-6">
             <div className="bg-white rounded-[20px] p-[24px] w-full max-w-[320px] shadow-2xl border border-[#e0e3e5] flex flex-col gap-[16px]">
               <div className="flex flex-col gap-[6px]">
                 <h3 className="text-[19px] font-medium text-black leading-[24px]">Send email?</h3>
@@ -281,22 +379,15 @@ export default function EmailGesturesPage() {
                   Are you ready to send your reply to <span className="text-black font-medium">marco.rossi@eurac.edu</span>?
                 </p>
               </div>
-              <div className="flex gap-[10px] w-full pt-1">
-                <button
-                  onClick={() => setShowSendAlert(false)}
-                  className="flex-1 py-[12px] px-[14px] rounded-[12px] border border-[#d9dbe0] text-black text-[15px] font-medium hover:bg-neutral-50 transition cursor-pointer text-center"
-                >
-                  No
-                </button>
-                <button
-                  onClick={() => {
-                    setShowSendAlert(false);
-                    setStage(3);
-                  }}
-                  className="flex-1 py-[12px] px-[14px] rounded-[12px] bg-black text-white text-[15px] font-medium hover:bg-neutral-800 transition cursor-pointer text-center"
-                >
-                  Yes
-                </button>
+              <div className="flex flex-col gap-[8px] pt-2 border-t border-[#e0e3e5] text-[14px] leading-[20px]">
+                <div className="flex items-center justify-between text-black">
+                  <span>Tilt right</span>
+                  <span className="font-medium text-black">Yes, send</span>
+                </div>
+                <div className="flex items-center justify-between text-neutral-500">
+                  <span>Shake device</span>
+                  <span>No, cancel</span>
+                </div>
               </div>
             </div>
           </div>
