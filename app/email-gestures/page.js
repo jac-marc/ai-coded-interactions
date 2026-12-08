@@ -67,13 +67,14 @@ export default function EmailGesturesPage() {
 
   const lastGestureTimeRef = useRef(0);
   const betaHistoryRef = useRef([]);
+  const gammaHistoryRef = useRef([]);
   const stageRef = useRef(stage);
   const showSendAlertRef = useRef(showSendAlert);
   const alertOpenedAtRef = useRef(0);
-  const baselineGammaRef = useRef(null);
   const gravityRef = useRef({ x: 0, y: 0, z: 0, initialized: false });
   const shakePeaksRef = useRef([]);
   const lastShakeSpikeAtRef = useRef(0);
+  const pendingSendTimerRef = useRef(null);
   const permissionRequestedRef = useRef(false);
   const cleanupListenersRef = useRef(null);
 
@@ -85,9 +86,12 @@ export default function EmailGesturesPage() {
     showSendAlertRef.current = showSendAlert;
     if (showSendAlert) {
       alertOpenedAtRef.current = Date.now();
-      baselineGammaRef.current = null;
+      gammaHistoryRef.current = [];
       shakePeaksRef.current = [];
       lastShakeSpikeAtRef.current = 0;
+    } else if (pendingSendTimerRef.current) {
+      clearTimeout(pendingSendTimerRef.current);
+      pendingSendTimerRef.current = null;
     }
   }, [showSendAlert]);
 
@@ -140,6 +144,10 @@ export default function EmailGesturesPage() {
   }, []);
 
   const confirmSendEmail = useCallback(() => {
+    if (pendingSendTimerRef.current) {
+      clearTimeout(pendingSendTimerRef.current);
+      pendingSendTimerRef.current = null;
+    }
     const now = Date.now();
     lastGestureTimeRef.current = now;
     if (navigator.vibrate) navigator.vibrate([50, 30, 80]);
@@ -148,11 +156,25 @@ export default function EmailGesturesPage() {
   }, []);
 
   const cancelSendEmail = useCallback(() => {
+    if (pendingSendTimerRef.current) {
+      clearTimeout(pendingSendTimerRef.current);
+      pendingSendTimerRef.current = null;
+    }
     const now = Date.now();
     lastGestureTimeRef.current = now;
     if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
     setShowSendAlert(false);
   }, []);
+
+  const scheduleSendConfirm = useCallback(() => {
+    if (pendingSendTimerRef.current) return;
+    pendingSendTimerRef.current = setTimeout(() => {
+      pendingSendTimerRef.current = null;
+      if (showSendAlertRef.current) {
+        confirmSendEmail();
+      }
+    }, 150);
+  }, [confirmSendEmail]);
 
   const startMotionListeners = useCallback(() => {
     // 1. DeviceMotionEvent: detects snap pitch/acceleration and shake-to-cancel
@@ -184,14 +206,20 @@ export default function EmailGesturesPage() {
         linZ = gz - g.z;
       }
 
-      // While Send confirmation popup is open: detect shake to cancel (No)
+      const rotBeta = e.rotationRate?.beta;
+
+      // While Send confirmation popup is open: shake = No, tilt right (same setup as snap down) = Yes
       if (showSendAlertRef.current) {
-        // Grace period so snap-down recoil doesn't cancel the alert
-        if (now - alertOpenedAtRef.current < 450) return;
+        // Grace period so snap-down recoil doesn't cancel or re-confirm the alert
+        if (now - alertOpenedAtRef.current < 500) return;
 
         const mag = Math.hypot(linX ?? 0, linY ?? 0, linZ ?? 0);
         if (mag > 10.5) {
           lastShakeSpikeAtRef.current = now;
+          if (pendingSendTimerRef.current) {
+            clearTimeout(pendingSendTimerRef.current);
+            pendingSendTimerRef.current = null;
+          }
           const peaks = shakePeaksRef.current;
           const lastPeak = peaks[peaks.length - 1] ?? 0;
           if (now - lastPeak >= 70) {
@@ -207,12 +235,25 @@ export default function EmailGesturesPage() {
             }
           }
         }
+
+        // Opposite roll velocity indicates shake reversal, cancel pending send
+        if (rotBeta !== null && rotBeta !== undefined && rotBeta < -60) {
+          if (pendingSendTimerRef.current) {
+            clearTimeout(pendingSendTimerRef.current);
+            pendingSendTimerRef.current = null;
+          }
+          return;
+        }
+
+        // Same tilt setup and threshold (rotBeta > 80) as first send-email trigger
+        if (rotBeta !== null && rotBeta !== undefined && rotBeta > 80 && now - lastShakeSpikeAtRef.current > 250) {
+          scheduleSendConfirm();
+        }
         return;
       }
 
       if (now - lastGestureTimeRef.current < 600) return;
 
-      const rotBeta = e.rotationRate?.beta;
       const accY = e.acceleration?.y ?? e.accelerationIncludingGravity?.y;
       const accZ = e.acceleration?.z ?? e.accelerationIncludingGravity?.z;
 
@@ -244,22 +285,27 @@ export default function EmailGesturesPage() {
       const gamma = e.gamma; // Left-to-right tilt in degrees [-90, 90] (positive = tilt right)
       const now = Date.now();
 
-      // While Send confirmation popup is open: detect tilt right to confirm (Yes)
+      // While Send confirmation popup is open: same 30-300ms / +18 deg delta setup on right tilt
       if (showSendAlertRef.current) {
         if (gamma === null || gamma === undefined) return;
+        if (now - alertOpenedAtRef.current < 500) return;
 
-        // Capture settled resting baseline during first 350ms after popup opens
-        if (now - alertOpenedAtRef.current <= 350 || baselineGammaRef.current === null) {
-          baselineGammaRef.current = gamma;
-          return;
+        const gHistory = gammaHistoryRef.current;
+        gHistory.push({ gamma, time: now });
+        while (gHistory.length > 0 && now - gHistory[0].time > 300) {
+          gHistory.shift();
         }
 
-        // Ignore tilt check briefly if device is actively being shaken
         if (now - lastShakeSpikeAtRef.current < 250) return;
 
-        const deltaGamma = gamma - baselineGammaRef.current;
-        if ((deltaGamma > 22 && gamma > 8) || gamma > 30) {
-          confirmSendEmail();
+        if (gHistory.length >= 2) {
+          const oldest = gHistory[0];
+          const deltaGamma = gamma - oldest.gamma;
+          const deltaTime = now - oldest.time;
+          if (deltaTime > 30 && deltaTime <= 300 && deltaGamma > 18) {
+            gammaHistoryRef.current = [];
+            scheduleSendConfirm();
+          }
         }
         return;
       }
@@ -296,10 +342,14 @@ export default function EmailGesturesPage() {
     window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
 
     return () => {
+      if (pendingSendTimerRef.current) {
+        clearTimeout(pendingSendTimerRef.current);
+        pendingSendTimerRef.current = null;
+      }
       window.removeEventListener('devicemotion', handleDeviceMotion);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
     };
-  }, [triggerSnapUp, triggerSnapDown, confirmSendEmail, cancelSendEmail]);
+  }, [triggerSnapUp, triggerSnapDown, cancelSendEmail, scheduleSendConfirm]);
 
   // Trigger native iOS motion permission on mount (if already granted) or on first screen tap
   useEffect(() => {
@@ -369,26 +419,18 @@ export default function EmailGesturesPage() {
       {/* Mobile Frame Container */}
       <div className="w-full max-w-[390px] min-h-[780px] bg-white rounded-[24px] shadow-2xl overflow-hidden flex flex-col relative border border-[#e0e3e5]">
 
-        {/* Send Email Confirmation Alert (Fixed center, gesture-controlled: Tilt Right = Yes, Shake = No) */}
+        {/* Send Email Confirmation Alert (Fixed center, no CTAs or hints) */}
         {showSendAlert && (
           <div className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-6">
-            <div className="bg-white rounded-[20px] p-[24px] w-full max-w-[320px] shadow-2xl border border-[#e0e3e5] flex flex-col gap-[16px]">
-              <div className="flex flex-col gap-[6px]">
-                <h3 className="text-[19px] font-medium text-black leading-[24px]">Send email?</h3>
-                <p className="text-[14px] text-neutral-600 leading-[20px]">
-                  Are you ready to send your reply to <span className="text-black font-medium">marco.rossi@eurac.edu</span>?
-                </p>
-              </div>
-              <div className="flex flex-col gap-[8px] pt-2 border-t border-[#e0e3e5] text-[14px] leading-[20px]">
-                <div className="flex items-center justify-between text-black">
-                  <span>Tilt right</span>
-                  <span className="font-medium text-black">Yes, send</span>
-                </div>
-                <div className="flex items-center justify-between text-neutral-500">
-                  <span>Shake device</span>
-                  <span>No, cancel</span>
-                </div>
-              </div>
+            <div className="bg-white rounded-[20px] p-[24px] w-full max-w-[320px] shadow-2xl border border-[#e0e3e5] flex flex-col gap-[6px]">
+              <h3 className="text-[19px] font-medium text-black leading-[24px]">
+                {replyText.trim().length === 0
+                  ? "You didn't write a damn thing... Send anyway?"
+                  : 'Send email?'}
+              </h3>
+              <p className="text-[14px] text-neutral-600 leading-[20px]">
+                Are you ready to send your reply to <span className="text-black font-medium">marco.rossi@eurac.edu</span>?
+              </p>
             </div>
           </div>
         )}
