@@ -62,7 +62,7 @@ export function createGrassTexture() {
 }
 
 /**
- * Generates organic veined petal textures ('slender', 'cosmos', 'cupped', 'star', or 'fringed').
+ * Generates organic veined petal textures ('slender', 'cosmos', 'cupped', 'star', 'fringed', 'heart', or 'bell').
  */
 export function createPetalTexture(variant = "cupped") {
   const size = 256;
@@ -100,10 +100,19 @@ export function createPetalTexture(variant = "cupped") {
         maxW = 0.14 + 0.52 * Math.sin(Math.pow(t, 0.52) * Math.PI);
         topCurve = 0.98 - 0.36 * Math.pow(absDx / Math.max(0.12, maxW), 1.4);
       } else if (variant === "fringed") {
-        // Deeply serrated / notched fan petal (cornflower / ragged robin)
+        // Deeply serrated / notched fan petal (cornflower / ragged robin / marigold)
         maxW = 0.12 + 0.74 * Math.pow(Math.min(1, t * 1.05), 0.65);
         const teeth = 0.085 * Math.sin(dx * Math.PI * 7.5);
         topCurve = 0.9 + teeth - 0.12 * dx * dx;
+      } else if (variant === "heart") {
+        // Heart-notched wild clover / cherry petal
+        maxW = 0.15 + 0.72 * Math.pow(Math.sin(Math.min(1, t * 0.94) * Math.PI * 0.74), 0.76);
+        const cleft = 0.13 * Math.exp(-dx * dx * 18);
+        topCurve = 0.96 - cleft - 0.11 * dx * dx;
+      } else if (variant === "bell") {
+        // Flared nodding bellflower lobe
+        maxW = 0.22 + 0.66 * Math.pow(t, 0.55);
+        topCurve = 0.96 - 0.22 * dx * dx;
       } else {
         // Rounded velvety cupped petal (buttercup / violet / poppy)
         maxW = 0.18 + 0.70 * Math.sin(Math.pow(Math.min(1, t * 0.95), 0.72) * Math.PI * 0.85);

@@ -86,6 +86,8 @@ export function mountDreamscape(canvas, hintEl, containerEl, hintStyles = {}) {
       cupped: createPetalTexture("cupped"),
       star: createPetalTexture("star"),
       fringed: createPetalTexture("fringed"),
+      heart: createPetalTexture("heart"),
+      bell: createPetalTexture("bell"),
     },
     particle: createParticleTexture(),
   };
@@ -245,7 +247,7 @@ export function mountDreamscape(canvas, hintEl, containerEl, hintStyles = {}) {
       baseZ - 23.0 + Math.cos(elapsed * 0.17) * 5.5
     );
 
-    flora.update(baseZ);
+    flora.update(baseZ, dt, motionScale);
     particles.update(baseZ, fadeEase, lunarLight.position, emberLight.position);
     streaks.update(baseZ, speedNorm * motionScale, fadeEase, fog.density);
     sandTitle.update(dt, elapsed, speedNorm, reducedMotion);
@@ -283,6 +285,8 @@ export function mountDreamscape(canvas, hintEl, containerEl, hintStyles = {}) {
     textures.petals.cupped.dispose();
     textures.petals.star.dispose();
     textures.petals.fringed.dispose();
+    textures.petals.heart.dispose();
+    textures.petals.bell.dispose();
     textures.particle.dispose();
     renderer.dispose();
   };

@@ -147,8 +147,9 @@ const FLOWER_SPECIES = [
   {
     id: "daisy",
     textureKey: "slender",
+    form: "radial",
     baseHeight: 0.62,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 10,
     petalLength: 0.145,
     petalWidth: 0.04,
@@ -161,15 +162,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.048,
     bloomTilt: 0.44,
     scaleRange: [0.72, 1.3],
-    stemStretchRange: [0.5, 1.95],
+    stemStretchRange: [0.48, 2.0],
     centerColor: 0xe6ad2c,
     palette: [0xf7f9ff, 0xeef3ff, 0xfff8ef, 0xfcf2f7],
   },
   {
     id: "cosmos",
     textureKey: "cosmos",
+    form: "radial",
     baseHeight: 0.84,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 6,
     petalLength: 0.172,
     petalWidth: 0.114,
@@ -182,15 +184,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.068,
     bloomTilt: 0.48,
     scaleRange: [0.74, 1.32],
-    stemStretchRange: [0.52, 1.9],
+    stemStretchRange: [0.5, 1.95],
     centerColor: 0xe6b83e,
     palette: [0xf7b9d2, 0xf295bd, 0xfad7e6, 0xe879a8, 0xfbeaf0],
   },
   {
     id: "buttercup",
     textureKey: "cupped",
+    form: "radial",
     baseHeight: 0.48,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 5,
     petalLength: 0.106,
     petalWidth: 0.094,
@@ -203,15 +206,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.04,
     bloomTilt: 0.36,
     scaleRange: [0.72, 1.28],
-    stemStretchRange: [0.5, 2.0],
+    stemStretchRange: [0.48, 2.05],
     centerColor: 0xc97e10,
     palette: [0xffd84d, 0xf7be26, 0xffe885, 0xf5a623],
   },
   {
     id: "violet",
     textureKey: "cupped",
+    form: "radial",
     baseHeight: 0.56,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 6,
     petalLength: 0.132,
     petalWidth: 0.088,
@@ -224,15 +228,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.052,
     bloomTilt: 0.54,
     scaleRange: [0.74, 1.28],
-    stemStretchRange: [0.5, 1.92],
+    stemStretchRange: [0.48, 1.98],
     centerColor: 0xe3de8f,
     palette: [0xb99af7, 0x9f7ae8, 0xcab6ff, 0x9687f7, 0xd49be8],
   },
   {
     id: "forgetmenot",
     textureKey: "star",
+    form: "radial",
     baseHeight: 0.44,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 5,
     petalLength: 0.098,
     petalWidth: 0.072,
@@ -245,15 +250,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.045,
     bloomTilt: 0.5,
     scaleRange: [0.7, 1.26],
-    stemStretchRange: [0.48, 1.95],
+    stemStretchRange: [0.46, 2.05],
     centerColor: 0xf7d24f,
     palette: [0x7eb8ff, 0x99ccff, 0x67a3f5, 0xb5daff],
   },
   {
     id: "campion",
     textureKey: "star",
+    form: "radial",
     baseHeight: 0.68,
-    slotsPerSlice: 4,
+    slotsPerSlice: 5,
     petalCount: 7,
     petalLength: 0.145,
     petalWidth: 0.068,
@@ -266,15 +272,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.058,
     bloomTilt: 0.46,
     scaleRange: [0.74, 1.28],
-    stemStretchRange: [0.52, 1.9],
+    stemStretchRange: [0.5, 1.95],
     centerColor: 0xd4df8b,
     palette: [0xf2f7f4, 0xdff5ea, 0xebe6ff, 0xffe8f0],
   },
   {
     id: "cornflower",
     textureKey: "fringed",
+    form: "radial",
     baseHeight: 0.72,
-    slotsPerSlice: 3,
+    slotsPerSlice: 4,
     petalCount: 8,
     petalLength: 0.142,
     petalWidth: 0.082,
@@ -294,15 +301,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.054,
     bloomTilt: 0.44,
     scaleRange: [0.76, 1.28],
-    stemStretchRange: [0.54, 1.88],
+    stemStretchRange: [0.52, 1.95],
     centerColor: 0x261d42,
     palette: [0x5e82f7, 0x7394ff, 0x4b68db, 0xa86cf0, 0xd45b9b],
   },
   {
     id: "zinnia",
     textureKey: "slender",
+    form: "radial",
     baseHeight: 0.66,
-    slotsPerSlice: 3,
+    slotsPerSlice: 4,
     petalCount: 10,
     petalLength: 0.138,
     petalWidth: 0.062,
@@ -322,15 +330,16 @@ const FLOWER_SPECIES = [
     stemLean: 0.048,
     bloomTilt: 0.4,
     scaleRange: [0.76, 1.3],
-    stemStretchRange: [0.54, 1.86],
+    stemStretchRange: [0.52, 1.9],
     centerColor: 0xc45e1f,
     palette: [0xffad7a, 0xff8d73, 0xffc78e, 0xf7796b],
   },
   {
     id: "poppy",
     textureKey: "cupped",
+    form: "radial",
     baseHeight: 0.76,
-    slotsPerSlice: 3,
+    slotsPerSlice: 4,
     petalCount: 5,
     petalLength: 0.18,
     petalWidth: 0.162,
@@ -342,17 +351,115 @@ const FLOWER_SPECIES = [
     stemBend: 0.044,
     stemLean: 0.06,
     bloomTilt: 0.4,
-    scaleRange: [0.8, 1.32],
-    stemStretchRange: [0.56, 1.85],
+    scaleRange: [0.8, 1.34],
+    stemStretchRange: [0.54, 1.9],
     centerColor: 0x1e1318,
     palette: [0xdb2638, 0xc71a2d, 0xe8423f, 0xd4224f],
+  },
+  {
+    id: "bellflower",
+    textureKey: "bell",
+    form: "bellCluster",
+    baseHeight: 0.86,
+    slotsPerSlice: 5,
+    petalCount: 5,
+    petalLength: 0.11,
+    petalWidth: 0.072,
+    petalPitch: 0.92,
+    petalCup: 0.016,
+    petalArch: 0.012,
+    petalDroop: 0.0,
+    centerRadius: 0.02,
+    stemBend: 0.085,
+    stemLean: 0.095,
+    bloomTilt: 2.15,
+    scaleRange: [0.75, 1.26],
+    stemStretchRange: [0.52, 1.85],
+    centerColor: 0xf4e8a6,
+    palette: [0x92a8ff, 0xadc2ff, 0xaa8ff7, 0xe6d9ff],
+  },
+  {
+    id: "lupine",
+    textureKey: "star",
+    form: "spike",
+    baseHeight: 0.98,
+    slotsPerSlice: 4,
+    petalCount: 5,
+    petalLength: 0.075,
+    petalWidth: 0.048,
+    petalPitch: 0.42,
+    petalCup: 0.012,
+    petalArch: 0.008,
+    petalDroop: 0.004,
+    centerRadius: 0.014,
+    stemBend: 0.026,
+    stemLean: 0.036,
+    bloomTilt: 0.9,
+    scaleRange: [0.78, 1.26],
+    stemStretchRange: [0.55, 1.75],
+    centerColor: 0xf5e5b8,
+    palette: [0x7e6df2, 0xa882f7, 0xe688bd, 0xf2eefc],
+  },
+  {
+    id: "clover",
+    textureKey: "heart",
+    form: "pom",
+    baseHeight: 0.46,
+    slotsPerSlice: 5,
+    petalCount: 8,
+    petalLength: 0.088,
+    petalWidth: 0.056,
+    petalPitch: 0.15,
+    petalCup: 0.012,
+    petalArch: 0.01,
+    petalDroop: 0.006,
+    rings: [
+      { count: 8, lengthMul: 1.0, widthMul: 1.0, pitch: 0.15, lift: 0.0 },
+      { count: 7, lengthMul: 0.78, widthMul: 0.84, pitch: 0.62, lift: 0.016 },
+      { count: 5, lengthMul: 0.56, widthMul: 0.72, pitch: 1.08, lift: 0.03 },
+    ],
+    centerRadius: 0.022,
+    stemBend: 0.032,
+    stemLean: 0.044,
+    bloomTilt: 0.35,
+    scaleRange: [0.76, 1.32],
+    stemStretchRange: [0.46, 1.95],
+    centerColor: 0xf7dfe8,
+    palette: [0xe873a2, 0xf29ec0, 0xd4588a, 0xf5ecf0],
+  },
+  {
+    id: "marigold",
+    textureKey: "fringed",
+    form: "pom",
+    baseHeight: 0.64,
+    slotsPerSlice: 4,
+    petalCount: 9,
+    petalLength: 0.11,
+    petalWidth: 0.068,
+    petalPitch: 0.14,
+    petalCup: 0.014,
+    petalArch: 0.012,
+    petalDroop: 0.008,
+    rings: [
+      { count: 9, lengthMul: 1.0, widthMul: 1.0, pitch: 0.14, lift: 0.0 },
+      { count: 7, lengthMul: 0.76, widthMul: 0.85, pitch: 0.58, lift: 0.018 },
+      { count: 5, lengthMul: 0.54, widthMul: 0.72, pitch: 1.04, lift: 0.034 },
+    ],
+    centerRadius: 0.024,
+    stemBend: 0.036,
+    stemLean: 0.048,
+    bloomTilt: 0.36,
+    scaleRange: [0.74, 1.28],
+    stemStretchRange: [0.5, 1.9],
+    centerColor: 0x7d320d,
+    palette: [0xff9e3d, 0xffbe42, 0xf5742c, 0xffd15c],
   },
 ];
 
 /**
  * Builds a single merged botanical flower BufferGeometry for one species:
- * curved stem + receptacle + center dome + radial cupped petals.
- * Uses vertex attributes `aPart` (0=stem, 0.5=center, 1=petal) and `aFlex` (wind flex weight).
+ * curved stem + receptacle + center dome + radial/tiered/bell/spike blooms.
+ * Uses vertex attributes `aPart`, `aFlex`, and `aStemFrac` (stem attachment fraction).
  */
 function buildFlowerGeometry(spec) {
   const positions = [];
@@ -361,6 +468,7 @@ function buildFlowerGeometry(spec) {
   const colors = [];
   const parts = [];
   const flexes = [];
+  const stemFracs = [];
   const indices = [];
 
   const colorTmp = new THREE.Color();
@@ -368,7 +476,7 @@ function buildFlowerGeometry(spec) {
   const stemTopCol = new THREE.Color(0x3a6133);
   const centerCol = new THREE.Color(spec.centerColor);
 
-  const pushVertex = (x, y, z, nx, ny, nz, u, v, r, g, b, part, flex) => {
+  const pushVertex = (x, y, z, nx, ny, nz, u, v, r, g, b, part, flex, stemFrac) => {
     const idx = positions.length / 3;
     positions.push(x, y, z);
     normals.push(nx, ny, nz);
@@ -376,6 +484,7 @@ function buildFlowerGeometry(spec) {
     colors.push(r, g, b);
     parts.push(part);
     flexes.push(flex);
+    stemFracs.push(stemFrac);
     return idx;
   };
 
@@ -412,6 +521,7 @@ function buildFlowerGeometry(spec) {
         colorTmp.g,
         colorTmp.b,
         0.0,
+        t,
         t
       );
     }
@@ -427,176 +537,211 @@ function buildFlowerGeometry(spec) {
     }
   }
 
-  // Bloom anchor & tilt matrix (tilted gently forward so blooms greet the camera)
-  const topPt = stemCurveAt(1.0);
-  const headQuat = new THREE.Quaternion().setFromEuler(
-    new THREE.Euler(spec.bloomTilt, 0, -spec.stemBend * 1.6)
-  );
   const vTmp = new THREE.Vector3();
-
-  const pushHeadVertex = (lx, ly, lz, u, v, r, g, b, part, flex) => {
-    vTmp.set(lx, ly, lz).applyQuaternion(headQuat);
-    return pushVertex(
-      topPt.x + vTmp.x,
-      topPt.y + vTmp.y,
-      topPt.z + vTmp.z,
-      0,
-      1,
-      0,
-      u,
-      v,
-      r,
-      g,
-      b,
-      part,
-      flex
-    );
-  };
-
-  // 2. Small sepal cup under bloom
-  const sepalSides = 6;
-  const sepalStart = positions.length / 3;
-  for (let row = 0; row <= 1; row++) {
-    const r = row === 0 ? 0.008 : spec.centerRadius * 0.92;
-    const ly = row === 0 ? -0.025 : 0.0;
-    for (let s = 0; s <= sepalSides; s++) {
-      const ang = (s / sepalSides) * Math.PI * 2;
-      pushHeadVertex(
-        Math.cos(ang) * r,
-        ly,
-        Math.sin(ang) * r,
-        0.5,
-        0.4,
-        stemTopCol.r,
-        stemTopCol.g,
-        stemTopCol.b,
-        0.0,
-        1.0
-      );
-    }
-  }
-  for (let s = 0; s < sepalSides; s++) {
-    const a = sepalStart + s;
-    const b = a + 1;
-    const c = a + sepalSides + 1;
-    const d = c + 1;
-    indices.push(a, b, c, b, d, c);
-  }
-
-  // 3. Domed flower center disc
-  const cRings = 2;
-  const cSegs = 6;
-  const cStart = positions.length / 3;
-  for (let rIdx = 0; rIdx <= cRings; rIdx++) {
-    const phi = (rIdx / cRings) * (Math.PI * 0.5);
-    const ringR = Math.sin(phi) * spec.centerRadius;
-    const ly = Math.cos(phi) * spec.centerRadius * 0.45 + 0.004;
-    const shade = 0.8 + 0.25 * (1 - rIdx / cRings);
-    for (let s = 0; s <= cSegs; s++) {
-      const theta = (s / cSegs) * Math.PI * 2;
-      pushHeadVertex(
-        Math.cos(theta) * ringR,
-        ly,
-        Math.sin(theta) * ringR,
-        0.5,
-        0.4,
-        Math.min(1, centerCol.r * shade),
-        Math.min(1, centerCol.g * shade),
-        Math.min(1, centerCol.b * shade),
-        0.5,
-        1.0
-      );
-    }
-  }
-  for (let rIdx = 0; rIdx < cRings; rIdx++) {
-    for (let s = 0; s < cSegs; s++) {
-      const a = cStart + rIdx * (cSegs + 1) + s;
-      const b = a + 1;
-      const c = a + cSegs + 1;
-      const d = c + 1;
-      indices.push(a, c, b, b, c, d);
-    }
-  }
-
-  // 4. Radial curved petals (single or double layered ring)
   const pCols = 2;
-  const pRows = 3;
-  const startOffset = spec.centerRadius * 0.65;
+  const pRows = spec.form === "spike" || spec.form === "pom" ? 2 : 3;
 
-  const addPetalRing = (count, length, width, pitch, lift, angleOffset) => {
-    for (let p = 0; p < count; p++) {
-      const pAngle = (p / count) * Math.PI * 2 + angleOffset + (p % 2) * 0.05;
-      const cosA = Math.cos(pAngle);
-      const sinA = Math.sin(pAngle);
-      // Alternate tiny vertical layer offset so wide overlapping petals don't z-fight
-      const layerY = lift + (p % 2 === 0 ? 0.002 : 0.006);
-      const pStart = positions.length / 3;
+  const appendBloomHead = (anchorPt, headQuat, stemFrac, scaleMul, rings) => {
+    const pushHeadVertex = (lx, ly, lz, u, v, r, g, b, part, flex) => {
+      vTmp.set(lx * scaleMul, ly * scaleMul, lz * scaleMul).applyQuaternion(headQuat);
+      return pushVertex(
+        anchorPt.x + vTmp.x,
+        anchorPt.y + vTmp.y,
+        anchorPt.z + vTmp.z,
+        0,
+        1,
+        0,
+        u,
+        v,
+        r,
+        g,
+        b,
+        part,
+        flex,
+        stemFrac
+      );
+    };
 
-      for (let row = 0; row <= pRows; row++) {
-        const v = row / pRows;
-        const radial = startOffset + v * length;
-        const pitchY = v * length * Math.tan(pitch);
-        const archY = Math.sin(v * Math.PI) * spec.petalArch - v * v * spec.petalDroop;
-        const petalShade = 0.8 + 0.2 * Math.pow(v, 0.55);
-
-        for (let col = 0; col <= pCols; col++) {
-          const u = col / pCols;
-          const lateral =
-            (u - 0.5) *
-            width *
-            (0.45 + 0.55 * Math.sin(Math.min(1, v * 0.9) * Math.PI * 0.75 + 0.35));
-          const cupY = Math.pow(u - 0.5, 2) * 4 * spec.petalCup * (0.4 + 0.6 * v);
-
-          const lx = cosA * radial - sinA * lateral;
-          const lz = sinA * radial + cosA * lateral;
-          const ly = layerY + pitchY + archY + cupY;
-
-          pushHeadVertex(
-            lx,
-            ly,
-            lz,
-            u,
-            v,
-            petalShade,
-            petalShade,
-            petalShade,
-            1.0,
-            1.0 + v * 0.35
-          );
-        }
+    // Sepal cup
+    const sepalSides = 5;
+    const sepalStart = positions.length / 3;
+    for (let row = 0; row <= 1; row++) {
+      const r = row === 0 ? 0.007 : spec.centerRadius * 0.92;
+      const ly = row === 0 ? -0.022 : 0.0;
+      for (let s = 0; s <= sepalSides; s++) {
+        const ang = (s / sepalSides) * Math.PI * 2;
+        pushHeadVertex(
+          Math.cos(ang) * r,
+          ly,
+          Math.sin(ang) * r,
+          0.5,
+          0.4,
+          stemTopCol.r,
+          stemTopCol.g,
+          stemTopCol.b,
+          0.0,
+          stemFrac
+        );
       }
+    }
+    for (let s = 0; s < sepalSides; s++) {
+      const a = sepalStart + s;
+      const b = a + 1;
+      const c = a + sepalSides + 1;
+      const d = c + 1;
+      indices.push(a, b, c, b, d, c);
+    }
 
-      const pStride = pCols + 1;
-      for (let row = 0; row < pRows; row++) {
-        for (let col = 0; col < pCols; col++) {
-          const a = pStart + row * pStride + col;
-          const b = a + 1;
-          const c = a + pStride;
-          const d = c + 1;
-          indices.push(a, b, c, b, d, c);
+    // Center dome
+    const cRings = 2;
+    const cSegs = 6;
+    const cStart = positions.length / 3;
+    for (let rIdx = 0; rIdx <= cRings; rIdx++) {
+      const phi = (rIdx / cRings) * (Math.PI * 0.5);
+      const ringR = Math.sin(phi) * spec.centerRadius;
+      const ly = Math.cos(phi) * spec.centerRadius * 0.45 + 0.004;
+      const shade = 0.8 + 0.25 * (1 - rIdx / cRings);
+      for (let s = 0; s <= cSegs; s++) {
+        const theta = (s / cSegs) * Math.PI * 2;
+        pushHeadVertex(
+          Math.cos(theta) * ringR,
+          ly,
+          Math.sin(theta) * ringR,
+          0.5,
+          0.4,
+          Math.min(1, centerCol.r * shade),
+          Math.min(1, centerCol.g * shade),
+          Math.min(1, centerCol.b * shade),
+          0.5,
+          stemFrac
+        );
+      }
+    }
+    for (let rIdx = 0; rIdx < cRings; rIdx++) {
+      for (let s = 0; s < cSegs; s++) {
+        const a = cStart + rIdx * (cSegs + 1) + s;
+        const b = a + 1;
+        const c = a + cSegs + 1;
+        const d = c + 1;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    // Radial petal rings
+    const startOffset = spec.centerRadius * 0.65;
+    for (let ringIdx = 0; ringIdx < rings.length; ringIdx++) {
+      const ring = rings[ringIdx];
+      const angleOffset = ringIdx === 0 ? 0 : Math.PI / ring.count;
+      const len = spec.petalLength * ring.lengthMul;
+      const wid = spec.petalWidth * ring.widthMul;
+
+      for (let p = 0; p < ring.count; p++) {
+        const pAngle = (p / ring.count) * Math.PI * 2 + angleOffset + (p % 2) * 0.05;
+        const cosA = Math.cos(pAngle);
+        const sinA = Math.sin(pAngle);
+        const layerY = ring.lift + (p % 2 === 0 ? 0.002 : 0.006);
+        const pStart = positions.length / 3;
+
+        for (let row = 0; row <= pRows; row++) {
+          const v = row / pRows;
+          const radial = startOffset + v * len;
+          const pitchY = v * len * Math.tan(ring.pitch);
+          const archY = Math.sin(v * Math.PI) * spec.petalArch - v * v * spec.petalDroop;
+          const petalShade = 0.8 + 0.2 * Math.pow(v, 0.55);
+
+          for (let col = 0; col <= pCols; col++) {
+            const u = col / pCols;
+            const lateral =
+              (u - 0.5) *
+              wid *
+              (0.45 + 0.55 * Math.sin(Math.min(1, v * 0.9) * Math.PI * 0.75 + 0.35));
+            const cupY = Math.pow(u - 0.5, 2) * 4 * spec.petalCup * (0.4 + 0.6 * v);
+
+            const lx = cosA * radial - sinA * lateral;
+            const lz = sinA * radial + cosA * lateral;
+            const ly = layerY + pitchY + archY + cupY;
+
+            pushHeadVertex(
+              lx,
+              ly,
+              lz,
+              u,
+              v,
+              petalShade,
+              petalShade,
+              petalShade,
+              1.0,
+              stemFrac + v * 0.35
+            );
+          }
+        }
+
+        const pStride = pCols + 1;
+        for (let row = 0; row < pRows; row++) {
+          for (let col = 0; col < pCols; col++) {
+            const a = pStart + row * pStride + col;
+            const b = a + 1;
+            const c = a + pStride;
+            const d = c + 1;
+            indices.push(a, b, c, b, d, c);
+          }
         }
       }
     }
   };
 
-  addPetalRing(
-    spec.petalCount,
-    spec.petalLength,
-    spec.petalWidth,
-    spec.petalPitch,
-    0,
-    0
-  );
-
-  if (spec.innerRing) {
-    addPetalRing(
-      spec.innerRing.count,
-      spec.petalLength * spec.innerRing.lengthMul,
-      spec.petalWidth * spec.innerRing.widthMul,
-      spec.innerRing.pitch,
-      spec.innerRing.lift,
-      Math.PI / spec.innerRing.count
+  if (spec.form === "bellCluster") {
+    const bellNodes = [
+      { t: 0.7, yaw: -0.9, reach: 0.045, scale: 0.88 },
+      { t: 0.86, yaw: 0.85, reach: 0.042, scale: 0.94 },
+      { t: 1.0, yaw: 0.08, reach: 0.02, scale: 1.0 },
+    ];
+    const bellRings = [{ count: spec.petalCount, lengthMul: 1, widthMul: 1, pitch: spec.petalPitch, lift: 0 }];
+    for (const node of bellNodes) {
+      const basePt = stemCurveAt(node.t);
+      const anchor = {
+        x: basePt.x + Math.sin(node.yaw) * node.reach,
+        y: basePt.y - 0.01,
+        z: basePt.z + Math.cos(node.yaw) * node.reach,
+      };
+      const headQuat = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(spec.bloomTilt, node.yaw, 0, "YXZ")
+      );
+      appendBloomHead(anchor, headQuat, node.t, node.scale, bellRings);
+    }
+  } else if (spec.form === "spike") {
+    const floretCount = 10;
+    const spikeRings = [{ count: spec.petalCount, lengthMul: 1, widthMul: 1, pitch: spec.petalPitch, lift: 0 }];
+    for (let k = 0; k < floretCount; k++) {
+      const progress = k / (floretCount - 1);
+      const t = 0.5 + progress * 0.48;
+      const basePt = stemCurveAt(t);
+      const yaw = k * 2.39996; // golden angle spiral around stalk
+      const radialOut = 0.022 * (1 - progress * 0.45);
+      const anchor = {
+        x: basePt.x + Math.cos(yaw) * radialOut,
+        y: basePt.y,
+        z: basePt.z + Math.sin(yaw) * radialOut,
+      };
+      const headQuat = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(spec.bloomTilt, yaw, 0, "YXZ")
+      );
+      appendBloomHead(anchor, headQuat, t, 1.05 - progress * 0.5, spikeRings);
+    }
+  } else {
+    const topPt = stemCurveAt(1.0);
+    const headQuat = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(spec.bloomTilt, 0, -spec.stemBend * 1.6)
     );
+    const rings =
+      spec.rings ||
+      (spec.innerRing
+        ? [
+            { count: spec.petalCount, lengthMul: 1, widthMul: 1, pitch: spec.petalPitch, lift: 0 },
+            spec.innerRing,
+          ]
+        : [{ count: spec.petalCount, lengthMul: 1, widthMul: 1, pitch: spec.petalPitch, lift: 0 }]);
+    appendBloomHead(topPt, headQuat, 1.0, 1.0, rings);
   }
 
   const geometry = new THREE.BufferGeometry();
@@ -606,13 +751,14 @@ function buildFlowerGeometry(spec) {
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.setAttribute("aPart", new THREE.Float32BufferAttribute(parts, 1));
   geometry.setAttribute("aFlex", new THREE.Float32BufferAttribute(flexes, 1));
+  geometry.setAttribute("aStemFrac", new THREE.Float32BufferAttribute(stemFracs, 1));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;
 }
 
 /**
- * Creates a flower material sharing one compiled shader program across all 9 species.
+ * Creates a flower material sharing one compiled shader program across all 13 species.
  */
 function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
   const material = new THREE.MeshStandardMaterial({
@@ -624,7 +770,7 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
     alphaTest: 0.28,
   });
 
-  material.customProgramCacheKey = () => "dreamscape-flower-wind-v3";
+  material.customProgramCacheKey = () => "dreamscape-flower-wind-v4";
 
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = sharedUniforms.uTime;
@@ -632,7 +778,7 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
     shader.uniforms.uBaseHeight = { value: baseHeight };
 
     shader.vertexShader =
-      `uniform float uTime;\nuniform float uWindStrength;\nuniform float uBaseHeight;\nattribute float aPart;\nattribute float aFlex;\nattribute float aStemStretch;\nvarying float vPart;\n` +
+      `uniform float uTime;\nuniform float uWindStrength;\nuniform float uBaseHeight;\nattribute float aPart;\nattribute float aFlex;\nattribute float aStemFrac;\nattribute float aStemStretch;\nvarying float vPart;\n` +
       shader.vertexShader;
 
     shader.vertexShader = shader.vertexShader.replace(
@@ -649,7 +795,7 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
     shader.vertexShader = shader.vertexShader.replace(
       "#include <begin_vertex>",
       `#include <begin_vertex>
-      transformed.y += min( aFlex, 1.0 ) * uBaseHeight * ( aStemStretch - 1.0 );`
+      transformed.y += aStemFrac * uBaseHeight * ( aStemStretch - 1.0 );`
     );
 
     shader.vertexShader = shader.vertexShader.replace(
@@ -717,6 +863,72 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
   return material;
 }
 
+function buildSinglePetalGeometry() {
+  const pCols = 2;
+  const pRows = 3;
+  const len = 0.115;
+  const width = 0.082;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let row = 0; row <= pRows; row++) {
+    const v = row / pRows;
+    const z = (v - 0.5) * len;
+    const archY = Math.sin(v * Math.PI) * 0.016;
+    for (let col = 0; col <= pCols; col++) {
+      const u = col / pCols;
+      const x =
+        (u - 0.5) *
+        width *
+        (0.45 + 0.55 * Math.sin(Math.min(1, v * 0.9) * Math.PI * 0.75 + 0.35));
+      const cupY = Math.pow(u - 0.5, 2) * 4 * 0.014;
+      positions.push(x, archY + cupY, z);
+      uvs.push(u, v);
+    }
+  }
+
+  const stride = pCols + 1;
+  for (let row = 0; row < pRows; row++) {
+    for (let col = 0; col < pCols; col++) {
+      const a = row * stride + col;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function createDroppedPetalMaterial(petalTexture) {
+  const material = new THREE.MeshStandardMaterial({
+    map: petalTexture,
+    roughness: 0.68,
+    metalness: 0.02,
+    side: THREE.DoubleSide,
+    alphaTest: 0.25,
+  });
+
+  material.customProgramCacheKey = () => "dreamscape-dropped-petal-v1";
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <emissivemap_fragment>",
+      `#include <emissivemap_fragment>
+      totalEmissiveRadiance += diffuseColor.rgb * 0.13;`
+    );
+  };
+  return material;
+}
+
+const MAX_DROPPED_PETALS = 120;
+
 function modPositive(n, m) {
   return ((n % m) + m) % m;
 }
@@ -755,7 +967,7 @@ export class FloraField {
     this.grassMesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
     this.group.add(this.grassMesh);
 
-    // 9 Flower Species InstancedMeshes (clustered side banks with independent stem stretch)
+    // 13 Flower Species InstancedMeshes (dense clustered side banks with independent stem stretch)
     this.flowerLayers = FLOWER_SPECIES.map((spec, speciesIdx) => {
       const geo = buildFlowerGeometry(spec);
       const totalSlots = this.totalSlices * spec.slotsPerSlice;
@@ -784,8 +996,55 @@ export class FloraField {
       return { spec, speciesIdx, mesh, stemStretchAttr };
     });
 
+    // Occasional falling petals detached from random visible flowers
+    const droppedPetalGeo = buildSinglePetalGeometry();
+    const droppedPetalMat = createDroppedPetalMaterial(textures.petals.cupped);
+    this.droppedPetalsMesh = new THREE.InstancedMesh(
+      droppedPetalGeo,
+      droppedPetalMat,
+      MAX_DROPPED_PETALS
+    );
+    this.droppedPetalsMesh.frustumCulled = false;
+    this.droppedPetalsMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+    this._dummy.position.set(0, -10, 0);
+    this._dummy.scale.set(0, 0, 0);
+    this._dummy.updateMatrix();
+    this._color.setHex(0xffffff);
+    for (let i = 0; i < MAX_DROPPED_PETALS; i++) {
+      this.droppedPetalsMesh.setMatrixAt(i, this._dummy.matrix);
+      this.droppedPetalsMesh.setColorAt(i, this._color);
+    }
+    this.droppedPetalsMesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    this.group.add(this.droppedPetalsMesh);
+
+    this._petalPool = Array.from({ length: MAX_DROPPED_PETALS }, () => ({
+      active: false,
+      x: 0,
+      y: 0,
+      z: 0,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+      rx: 0,
+      ry: 0,
+      rz: 0,
+      vrx: 0,
+      vry: 0,
+      vrz: 0,
+      flutterPhase: 0,
+      flutterFreq: 0,
+      scale: 1,
+      age: 0,
+      maxAge: 3,
+    }));
+    this._petalCursor = 0;
+    this._petalSpawnTimer = 0.65;
+    this._bloomPosScratch = new THREE.Vector3();
+    this._bloomColScratch = new THREE.Color();
+
     // Initial full population around z = 0; clear queued ranges since initial upload sends whole buffer
-    this.update(0);
+    this.update(0, 0, 1);
     this.grassMesh.instanceMatrix.clearUpdateRanges();
     this.grassMesh.instanceColor.clearUpdateRanges();
     for (const { mesh, stemStretchAttr } of this.flowerLayers) {
@@ -844,38 +1103,40 @@ export class FloraField {
     this.grassMesh.instanceMatrix.addUpdateRange(grassBaseIdx * 16, this.bladesPerSlice * 16);
     this.grassMesh.instanceColor.addUpdateRange(grassBaseIdx * 3, this.bladesPerSlice * 3);
 
-    // Populate clustered wildflowers along both flanking sides
+    // Populate dense clustered wildflowers along both flanking sides
     for (let f = 0; f < this.flowerLayers.length; f++) {
       const { spec, speciesIdx, mesh, stemStretchAttr } = this.flowerLayers[f];
       const fRng = createRng(hashCoords(sliceIndex, speciesIdx + 17, 4099));
       const slotBase = slotSlice * spec.slotsPerSlice;
 
       // Natural corridor-wide meadow drift so clusters surge & breathe across distance
-      const driftWave = 0.5 + 0.5 * Math.sin(sliceIndex * 0.28 + speciesIdx * 1.15);
-      const clusterRoll = fRng() + driftWave * 0.16;
+      const driftWave = 0.5 + 0.5 * Math.sin(sliceIndex * 0.25 + speciesIdx * 1.15);
+      const clusterRoll = fRng() + driftWave * 0.2;
 
       let activeCount = 0;
-      if (spec.slotsPerSlice === 3) {
-        if (clusterRoll > 0.34) {
-          if (clusterRoll < 0.56) activeCount = 1;
-          else if (clusterRoll < 0.86) activeCount = 2;
-          else activeCount = 3;
-        }
-      } else {
+      if (spec.slotsPerSlice === 4) {
         if (clusterRoll > 0.22) {
-          if (clusterRoll < 0.38) activeCount = 1;
+          if (clusterRoll < 0.36) activeCount = 1;
           else if (clusterRoll < 0.62) activeCount = 2;
           else if (clusterRoll < 0.88) activeCount = 3;
           else activeCount = 4;
         }
+      } else {
+        if (clusterRoll > 0.14) {
+          if (clusterRoll < 0.26) activeCount = 1;
+          else if (clusterRoll < 0.46) activeCount = 2;
+          else if (clusterRoll < 0.72) activeCount = 3;
+          else if (clusterRoll < 0.94) activeCount = 4;
+          else activeCount = 5;
+        }
       }
 
-      // Anchor primary cluster on one bank, and optionally split 4-slot slices across both sides
+      // Anchor clusters on both sides frequently so left & right banks burst with blooms
       const primarySide = fRng() < 0.5 ? -1 : 1;
-      const splitBothSides = activeCount >= 3 && fRng() < 0.45;
-      const primaryAnchorX = primarySide * (0.9 + Math.pow(fRng(), 0.92) * 2.5);
+      const splitBothSides = activeCount >= 2 && fRng() < 0.68;
+      const primaryAnchorX = primarySide * (0.88 + Math.pow(fRng(), 0.88) * 2.85);
       const primaryAnchorZ = zStart - fRng() * CORRIDOR_CONFIG.sliceDepth;
-      const secondaryAnchorX = -primarySide * (0.9 + Math.pow(fRng(), 0.92) * 2.5);
+      const secondaryAnchorX = -primarySide * (0.88 + Math.pow(fRng(), 0.88) * 2.85);
       const secondaryAnchorZ = zStart - fRng() * CORRIDOR_CONFIG.sliceDepth;
 
       for (let j = 0; j < spec.slotsPerSlice; j++) {
@@ -896,10 +1157,10 @@ export class FloraField {
         const anchorZ = useSecondary ? secondaryAnchorZ : primaryAnchorZ;
 
         // Tight organic cluster spread around bank anchor
-        const rawX = anchorX + (fRng() - 0.5) * 0.78;
+        const rawX = anchorX + (fRng() - 0.5) * 0.76;
         const x =
-          Math.abs(rawX) < 0.82 ? side * (0.84 + fRng() * 0.36) : rawX;
-        const z = anchorZ + (fRng() - 0.5) * 0.82;
+          Math.abs(rawX) < 0.8 ? side * (0.82 + fRng() * 0.34) : rawX;
+        const z = anchorZ + (fRng() - 0.5) * 0.84;
         const y = sampleGroundY(x, z) - 0.01;
 
         const flowerScale = THREE.MathUtils.lerp(
@@ -941,11 +1202,144 @@ export class FloraField {
     this.residentSlices[slotSlice] = sliceIndex;
   }
 
+  _pickVisibleBloom(cameraZ, outPos, outColor) {
+    const cameraSlice = Math.floor(-cameraZ / CORRIDOR_CONFIG.sliceDepth);
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const sliceIndex = cameraSlice + 2 + Math.floor(Math.random() * 32);
+      const slotSlice = modPositive(sliceIndex, this.totalSlices);
+      if (this.residentSlices[slotSlice] !== sliceIndex) continue;
+
+      const layer =
+        this.flowerLayers[Math.floor(Math.random() * this.flowerLayers.length)];
+      const { spec, mesh, stemStretchAttr } = layer;
+      const j = Math.floor(Math.random() * spec.slotsPerSlice);
+      const instanceIdx = slotSlice * spec.slotsPerSlice + j;
+
+      const arr = mesh.instanceMatrix.array;
+      const base = instanceIdx * 16;
+      const scale = Math.hypot(arr[base], arr[base + 1], arr[base + 2]);
+      if (scale < 0.05) continue;
+
+      const fx = arr[base + 12];
+      const fy = arr[base + 13];
+      const fz = arr[base + 14];
+      const heightFrac =
+        spec.form === "spike"
+          ? 0.54 + Math.random() * 0.44
+          : spec.form === "bellCluster"
+            ? 0.72 + Math.random() * 0.28
+            : 1.0;
+      const bloomY = fy + spec.baseHeight * stemStretchAttr.array[instanceIdx] * scale * heightFrac;
+
+      outPos.set(fx, bloomY, fz);
+      mesh.getColorAt(instanceIdx, outColor);
+      return true;
+    }
+
+    return false;
+  }
+
+  _spawnDroppedPetal(cameraZ) {
+    if (!this._pickVisibleBloom(cameraZ, this._bloomPosScratch, this._bloomColScratch)) {
+      return;
+    }
+
+    const p = this._petalPool[this._petalCursor];
+    const slotIdx = this._petalCursor;
+    this._petalCursor = (this._petalCursor + 1) % MAX_DROPPED_PETALS;
+
+    p.active = true;
+    p.x = this._bloomPosScratch.x + (Math.random() - 0.5) * 0.14;
+    p.y = this._bloomPosScratch.y + (Math.random() - 0.5) * 0.05;
+    p.z = this._bloomPosScratch.z + (Math.random() - 0.5) * 0.14;
+
+    const windSpeed = 0.24 + Math.random() * 0.36;
+    p.vx = windSpeed * 0.88 + (Math.random() - 0.5) * 0.12;
+    p.vy = -(0.16 + Math.random() * 0.14);
+    p.vz = windSpeed * 0.42 + (Math.random() - 0.5) * 0.12;
+
+    p.rx = Math.random() * Math.PI * 2;
+    p.ry = Math.random() * Math.PI * 2;
+    p.rz = Math.random() * Math.PI * 2;
+    p.vrx = (Math.random() - 0.5) * 2.6;
+    p.vry = (Math.random() - 0.5) * 3.0;
+    p.vrz = (Math.random() - 0.5) * 2.4;
+
+    p.flutterPhase = Math.random() * Math.PI * 2;
+    p.flutterFreq = 3.2 + Math.random() * 2.8;
+    p.scale = 0.72 + Math.random() * 0.55;
+    p.age = 0;
+    p.maxAge = 2.6 + Math.random() * 1.9;
+
+    this.droppedPetalsMesh.setColorAt(slotIdx, this._bloomColScratch);
+    this.droppedPetalsMesh.instanceColor.addUpdateRange(slotIdx * 3, 3);
+    this.droppedPetalsMesh.instanceColor.needsUpdate = true;
+  }
+
+  _updateFallingPetals(cameraZ, dt, motionScale) {
+    if (dt <= 0) return;
+
+    this._petalSpawnTimer -= dt * (0.35 + 0.65 * motionScale);
+    if (this._petalSpawnTimer <= 0) {
+      this._petalSpawnTimer = 0.35 + Math.random() * 0.75;
+      const burst = Math.random() < 0.28 ? 3 : Math.random() < 0.65 ? 2 : 1;
+      for (let b = 0; b < burst; b++) {
+        this._spawnDroppedPetal(cameraZ);
+      }
+    }
+
+    let anyUpdated = false;
+    for (let i = 0; i < MAX_DROPPED_PETALS; i++) {
+      const p = this._petalPool[i];
+      if (!p.active) continue;
+
+      anyUpdated = true;
+      p.age += dt;
+      const groundY = sampleGroundY(p.x, p.z) + 0.02;
+
+      if (p.age >= p.maxAge || p.y <= groundY || p.z > cameraZ + 1.5) {
+        p.active = false;
+        this._dummy.position.set(0, -10, 0);
+        this._dummy.scale.set(0, 0, 0);
+        this._dummy.updateMatrix();
+        this.droppedPetalsMesh.setMatrixAt(i, this._dummy.matrix);
+        continue;
+      }
+
+      const flutter = Math.sin(p.age * p.flutterFreq + p.flutterPhase);
+      p.x += (p.vx + flutter * 0.14) * dt * motionScale;
+      p.y += (p.vy + Math.abs(flutter) * 0.04) * dt;
+      p.z += (p.vz + Math.cos(p.age * p.flutterFreq * 0.8 + p.flutterPhase) * 0.08) * dt * motionScale;
+
+      p.rx += p.vrx * dt * motionScale;
+      p.ry += p.vry * dt * motionScale;
+      p.rz += (p.vrz + flutter * 1.4) * dt * motionScale;
+
+      const lifeLeft = p.maxAge - p.age;
+      const fadeOut = lifeLeft < 0.6 ? Math.max(0, lifeLeft / 0.6) : 1;
+      const groundFade = p.y - groundY < 0.14 ? Math.max(0, (p.y - groundY) / 0.14) : 1;
+      const curScale = p.scale * Math.min(fadeOut, groundFade);
+
+      this._dummy.position.set(p.x, p.y, p.z);
+      this._dummy.rotation.set(p.rx, p.ry, p.rz);
+      this._dummy.scale.setScalar(curScale);
+      this._dummy.updateMatrix();
+      this.droppedPetalsMesh.setMatrixAt(i, this._dummy.matrix);
+    }
+
+    if (anyUpdated) {
+      this.droppedPetalsMesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+
   /**
-   * Checks active corridor slices relative to camera Z and recycles any stale slices
-   * behind camera or deep beyond fog ahead.
+   * Checks active corridor slices relative to camera Z, recycles stale slices
+   * behind camera or beyond fog, and simulates occasional dropped petals.
    */
-  update(cameraZ) {
+  update(cameraZ, dt = 0, motionScale = 1) {
+    this._updateFallingPetals(cameraZ, dt, motionScale);
+
     const cameraSlice = Math.floor(-cameraZ / CORRIDOR_CONFIG.sliceDepth);
     if (cameraSlice === this._lastCameraSlice) return;
     this._lastCameraSlice = cameraSlice;
@@ -978,6 +1372,9 @@ export class FloraField {
     this.grassMesh.geometry.dispose();
     this.grassMesh.material.dispose();
     this.grassMesh.dispose();
+    this.droppedPetalsMesh.geometry.dispose();
+    this.droppedPetalsMesh.material.dispose();
+    this.droppedPetalsMesh.dispose();
     for (const { mesh } of this.flowerLayers) {
       mesh.geometry.dispose();
       mesh.material.dispose();
