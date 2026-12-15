@@ -20,12 +20,13 @@ const NAV_ITEMS = [
     //{ href: '/endless-void', label: 'Void' },
     { href: '/3d-number', label: '3d number' },
     { href: '/email-gestures', label: 'Email gestures' },
+    { href: '/dreamscape', label: 'Dreamscape' },
 ];
 
 const Navbar = () => {
     return (
         <nav
-            className={`${spaceGrotesk.className} flex flex-nowrap items-center overflow-x-auto whitespace-nowrap w-full p-[10px]`}
+            className={`${spaceGrotesk.className} relative z-20 flex flex-nowrap items-center overflow-x-auto whitespace-nowrap w-full p-[10px]`}
             style={{ fontOpticalSizing: 'auto', fontSizeAdjust: 'from-font' }}
         >
             {NAV_ITEMS.map(({ href, label }) => (
