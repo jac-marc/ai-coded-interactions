@@ -1,0 +1,29 @@
+.track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    will-change: transform;
+    animation: marquee-rtl 30s linear infinite;
+  }
+}
+
+.text {
+  font-size: 100vh;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-inline-end: 0.25em;
+  flex-shrink: 0;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import PageLoader from '../../components/Pageloader';
+import styles from './page-loader.module.css';
 
 export default function PageLoaderPage() {
   const [loading, setLoading] = useState(true);
@@ -15,9 +16,11 @@ export default function PageLoaderPage() {
       {loading ? (
         <PageLoader onComplete={handleLoadingComplete} />
       ) : (
-        
-        <div className="flex flex-col items-center justify-center h-screen">
-          <h1 className="text-6xl">Page Loaded</h1>
+        <div className="fixed inset-0 w-full h-screen flex items-center overflow-hidden">
+          <h1 className={styles.track}>
+            <span className={styles.text}>PAGE LOADED</span>
+            <span className={styles.text} aria-hidden="true">PAGE LOADED</span>
+          </h1>
         </div>
       )}
     </>
