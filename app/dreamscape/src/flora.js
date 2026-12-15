@@ -624,7 +624,7 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
     alphaTest: 0.28,
   });
 
-  material.customProgramCacheKey = () => "dreamscape-flower-wind-v2";
+  material.customProgramCacheKey = () => "dreamscape-flower-wind-v3";
 
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = sharedUniforms.uTime;
@@ -666,18 +666,30 @@ function createFlowerMaterial(petalTexture, sharedUniforms, baseHeight) {
         vec3 instRoot = ( modelMatrix * vec4( 0.0, 0.0, 0.0, 1.0 ) ).xyz;
         float instScaleY = 1.0;
       #endif
-      float phase = instRoot.x * 0.61 + instRoot.z * 0.33 + 1.45;
-      float swayX = sin( uTime * 1.15 + phase ) + sin( uTime * 2.15 + phase * 1.7 ) * 0.32;
-      float swayZ = cos( uTime * 0.98 + phase * 1.13 ) * 0.72;
+      float phase = instRoot.x * 0.52 + instRoot.z * 0.29;
+      float gustWave = 0.5 + 0.5 * sin( uTime * 0.95 - instRoot.x * 0.44 - instRoot.z * 0.21 );
+      float gustStrength = pow( gustWave, 1.75 );
+      float effectiveH = instScaleY * aStemStretch;
+      float stemHeightClamped = clamp( effectiveH, 0.35, 1.45 );
+      float natFreq = mix( 4.6, 2.9, ( stemHeightClamped - 0.35 ) / 1.1 );
+
+      float springMain = sin( uTime * natFreq + phase * 3.7 ) * ( 0.30 + 0.70 * gustStrength );
+      float springCross = sin( uTime * ( natFreq * 1.37 ) + phase * 5.3 + 1.1 ) * 0.24 * ( 0.35 + 0.65 * gustStrength );
+
+      float forwardPush = 0.25 + 0.85 * gustStrength + springMain * 0.55;
       float flexBase = clamp( aFlex, 0.0, 1.0 );
       float petalExtra = max( aFlex - 1.0, 0.0 );
-      float effectiveH = instScaleY * aStemStretch;
-      float stemBend = pow( flexBase, 1.55 ) * 0.088 * effectiveH * uWindStrength;
-      mvPosition.x += swayX * stemBend;
-      mvPosition.z += swayZ * stemBend * 0.75;
-      float bob = sin( uTime * 1.65 + phase * 0.85 ) * 0.018 * flexBase * uWindStrength;
-      float flutter = sin( uTime * 3.1 + instRoot.x * 2.3 + transformed.x * 8.0 ) * 0.024 * petalExtra * uWindStrength;
-      mvPosition.y += bob + flutter - ( abs( swayX ) + abs( swayZ ) ) * 0.08 * stemBend;
+
+      float stemBend = pow( flexBase, 2.35 ) * 0.044 * stemHeightClamped * uWindStrength;
+      float dispX = ( forwardPush * 0.88 - springCross * 0.42 ) * stemBend;
+      float dispZ = ( forwardPush * 0.42 + springCross * 0.88 ) * stemBend;
+
+      float arcDip = ( dispX * dispX + dispZ * dispZ ) / max( stemHeightClamped, 0.35 ) * 0.35;
+      float flutter = sin( uTime * 7.4 + instRoot.x * 3.7 + transformed.x * 16.0 ) * 0.0085 * petalExtra * ( 0.3 + 0.7 * gustStrength ) * uWindStrength;
+
+      mvPosition.x += dispX;
+      mvPosition.z += dispZ;
+      mvPosition.y += flutter - arcDip;
       mvPosition = modelViewMatrix * mvPosition;
       gl_Position = projectionMatrix * mvPosition;`
     );
