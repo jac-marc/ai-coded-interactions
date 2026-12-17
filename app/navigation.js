@@ -21,6 +21,7 @@ const NAV_ITEMS = [
     { href: '/3d-number', label: '3d number' },
     { href: '/email-gestures', label: 'Email gestures' },
     { href: '/dreamscape', label: 'Dreamscape' },
+    { href: '/clock', label: 'Clock' },
 ];
 
 const Navbar = () => {
